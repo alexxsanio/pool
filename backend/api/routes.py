@@ -3,6 +3,9 @@ from pydantic import BaseModel, Field
 
 from .utilities.meta_search.ddgs import (
     search_and_summarize,
+)
+
+from .utilities.meta_search.exceptions import (
     SearchFailure,
     SynthesisFailure
 )
@@ -17,8 +20,8 @@ class SearchRequest(BaseModel):
     max_summary_tokens: int = Field(default=800, ge=30, le=2000)
 
 
-@router.post("/google_search")
-def google_search_endpoint(payload: SearchRequest):
+@router.post("/meta_search")
+def meta_search_endpoint(payload: SearchRequest):
 
     search_term = payload.search_term.strip()
 

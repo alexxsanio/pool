@@ -8,6 +8,9 @@ from .utilities.utilities import (
 
 from .utilities.meta_search.ddgs import (
     search_and_summarize,
+)
+
+from .utilities.meta_search.exceptions import (
     SearchFailure,
     SynthesisFailure
 )
