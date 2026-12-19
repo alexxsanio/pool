@@ -8,7 +8,7 @@ from .meta_search.synthesis_essay import SynthesisAgent
 
 def web_search(query: str, k: int = 10) -> list[dict]:
     return list(DDGS().text(
-        query,
+        query=query,
         max_results=k,
         backend="google,bing,brave,duckduckgo,yahoo"
     ))
@@ -21,7 +21,7 @@ def summarize_result(result: dict, token_length: int = 100) -> str:
         token_length (int): The maximum number of tokens in the summary.
     Returns:
         str: A text summary of the webpage."""
-    text = extract_webpage_text(result["url"])
+    text = extract_webpage_text(result["href"])
 
     if not text:
         raise ValueError("No text found on the webpage.")

@@ -17,7 +17,6 @@ def search_and_summarize(
         summary = summarize_result(
             result,
             token_length=sub_summary_tokens,
-            search_term=search_term
         )
 
         sub_summaries.append(summary)
