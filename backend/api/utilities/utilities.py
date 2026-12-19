@@ -1,0 +1,76 @@
+import requests
+from bs4 import BeautifulSoup
+
+from ddgs import DDGS
+
+from .meta_search.prompts import summarize_text
+from .meta_search.synthesis_essay import SynthesisAgent
+
+def web_search(query: str, k: int = 10) -> list[dict]:
+    return list(DDGS().text(
+        query,
+        max_results=k,
+        backend="google,bing,brave,duckduckgo,yahoo"
+    ))
+
+
+def summarize_result(result: dict, token_length: int = 100) -> str:
+    """AI summary of one webpage of google search result.
+    Args:
+        result (dict): A dictionary containing the URL, title, and description of a webpage.
+        token_length (int): The maximum number of tokens in the summary.
+    Returns:
+        str: A text summary of the webpage."""
+    text = extract_webpage_text(result["url"])
+
+    if not text:
+        raise ValueError("No text found on the webpage.")
+
+    return summarize_text(text, token_length)
+
+
+def summarize_results(search_term:str, result: list[dict], token_length: int = 800) -> str:
+    """AI summary of one webpage.
+    Args:
+        search_term (str): The search term used to find the webpage.
+        result (list[dict]): A list of dictionaries containing the URL, title, and description of webpages.
+        token_length (int): The maximum number of tokens in the summary.
+    Returns:
+        str: A text summary of the webpage."""
+    sub_summaries = []
+    for each_result in result:
+        sub_summaries.append(summarize_result(each_result, token_length))
+
+    agent = SynthesisAgent()
+
+    summary = agent.summarize(
+        search_term=search_term,
+        sub_summaries=sub_summaries,
+        sub_summary_tokens=150,
+        max_summary_tokens=300
+    )
+
+    return summary
+
+
+def extract_webpage_text(url: str) -> str:
+    """Fetch a webpage and concatenate its HTML inner text."""
+
+    response = requests.get(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=30
+    )
+
+    response.raise_for_status()
+
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    # Remove non-content elements
+    for tag in soup(["script", "style", "noscript", "template"]):
+        tag.decompose()
+
+    # Concatenate all remaining inner text
+    text = " ".join(soup.stripped_strings)
+
+    return text
