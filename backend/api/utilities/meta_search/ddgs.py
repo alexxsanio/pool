@@ -5,7 +5,7 @@ def search_and_summarize(
     search_term: str,
     k: int = 5,
     sub_summary_tokens: int = 150,
-    max_summary_tokens: int = 800
+    max_summary_tokens: int = 1000
 ) -> dict:
 
     results = web_search(search_term, k)

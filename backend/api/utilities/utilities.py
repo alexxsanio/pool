@@ -24,30 +24,31 @@ def summarize_result(result: dict, token_length: int = 100) -> str:
     text = extract_webpage_text(result["href"])
 
     if not text:
-        raise ValueError("No text found on the webpage.")
+        return False
 
     return summarize_text(text, token_length)
 
 
-def summarize_results(search_term:str, result: list[dict], token_length: int = 800) -> str:
+def summarize_results(search_term: str, 
+                      sub_summaries: list[str],
+                      sub_summary_tokens: int = 150,
+                      max_summary_tokens: int = 1000) -> str:
     """AI summary of one webpage.
     Args:
         search_term (str): The search term used to find the webpage.
-        result (list[dict]): A list of dictionaries containing the URL, title, and description of webpages.
-        token_length (int): The maximum number of tokens in the summary.
+        sub_summaries (list[str]): A list of summaries for each webpage.
+        sub_summary_tokens (int): The maximum number of tokens in each sub-summary.
+        max_summary_tokens (int): The maximum number of tokens in the final summary.
     Returns:
         str: A text summary of the webpage."""
-    sub_summaries = []
-    for each_result in result:
-        sub_summaries.append(summarize_result(each_result, token_length))
 
     agent = SynthesisAgent()
 
     summary = agent.summarize(
         search_term=search_term,
         sub_summaries=sub_summaries,
-        sub_summary_tokens=150,
-        max_summary_tokens=300
+        sub_summary_tokens=sub_summary_tokens,
+        max_summary_tokens=max_summary_tokens
     )
 
     return summary
@@ -62,7 +63,8 @@ def extract_webpage_text(url: str) -> str:
         timeout=30
     )
 
-    response.raise_for_status()
+    if not response.ok:
+        return False
 
     soup = BeautifulSoup(response.text, "html.parser")
 

@@ -1,6 +1,6 @@
 import ollama
 
-from api.utilities.meta_search.prompts import build_prompt, SYSTEM_PROMPT
+from api.utilities.meta_search.prompts import build_prompt_meta, SYSTEM_PROMPT
 
 
 class SynthesisAgent:
@@ -23,7 +23,7 @@ class SynthesisAgent:
         max_summary_tokens: int
     ) -> str:
 
-        prompt = build_prompt(
+        prompt = build_prompt_meta(
             search_term=search_term,
             sub_summaries=sub_summaries,
             sub_summary_tokens=sub_summary_tokens,
