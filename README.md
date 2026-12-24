@@ -20,3 +20,12 @@ In your terminal do:
 - `pull ollama pull qwen2.5:7b`     
 - `pull ollama pull qwen2.5:14b`
 
+To start the backend:
+- `python3 main.py`    
+
+To start the frontend:
+- `cd ..`    
+- `cd frontend`    
+- `npm install react-markdown react-gfm`    
+- `npm run dev`
+
