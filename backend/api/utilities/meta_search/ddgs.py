@@ -21,10 +21,11 @@ def search_and_summarize(
 
         sub_summaries.append(summary)
 
-        summarized_results.append({
-            **result,
-            "summary": summary
-        })
+        if summary: 
+            summarized_results.append({
+                **result,
+                "summary": summary,
+            })
 
     final_summary = summarize_results(
         search_term=search_term,
@@ -36,5 +37,6 @@ def search_and_summarize(
     return {
         "search_term": search_term,
         "result_count": len(results),
+        "summarized_results": summarized_results,
         "summary": final_summary
     }

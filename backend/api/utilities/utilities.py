@@ -57,22 +57,25 @@ def summarize_results(search_term: str,
 def extract_webpage_text(url: str) -> str:
     """Fetch a webpage and concatenate its HTML inner text."""
 
-    response = requests.get(
-        url,
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=30
-    )
+    try: 
+        response = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=30
+        )
 
-    if not response.ok:
+        if not response.ok:
+                return False
+        
+        soup = BeautifulSoup(response.text, "html.parser")
+    
+        # Remove non-content elements
+        for tag in soup(["script", "style", "noscript", "template"]):
+            tag.decompose()
+    
+        # Concatenate all remaining inner text
+        text = " ".join(soup.stripped_strings)
+    
+        return text
+    except requests.RequestException:
         return False
-
-    soup = BeautifulSoup(response.text, "html.parser")
-
-    # Remove non-content elements
-    for tag in soup(["script", "style", "noscript", "template"]):
-        tag.decompose()
-
-    # Concatenate all remaining inner text
-    text = " ".join(soup.stripped_strings)
-
-    return text
