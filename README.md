@@ -7,6 +7,8 @@ pool is an education platform that distills online liberal arts and technical co
 
 https://github.com/user-attachments/assets/5c6366ae-97ba-4a22-a483-6335885d6f75
 
+---
+
 ### How to boot it
 
 Download ollama: https://ollama.com/download
